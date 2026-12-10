@@ -2,11 +2,11 @@ package de.intranda.goobi.plugins.datapoller;
 
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import lombok.extern.log4j.Log4j2;
 import org.apache.commons.configuration.ConfigurationException;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.goobi.production.cli.helper.StringPair;
 
 import java.nio.file.Path;
@@ -29,7 +29,7 @@ public class ConfigHelper {
 
     public ConfigHelper() {
         this.config = ConfigPlugins.getPluginConfig(PLUGIN_NAME);
-        this.config.setExpressionEngine(new XPathExpressionEngine());
+        this.config.setExpressionEngine(new SafeXPathExpressionEngine());
     }
 
     public HashMap<String, ConfigInfo> readConfigInfo() {
